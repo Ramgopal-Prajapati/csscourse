@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ram Sir</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+    <!-- Internal CSS -->
+    <style>
+        /* CSS Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 14px;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 70%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+            background: none;
+            border: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 80px auto 30px;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #4f46e5 100%);
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+        }
+
+        .property-counter {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* CSS Properties Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--dark);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .category-container {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            font-size: 1.3rem;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: slideUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .property-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            width: 40px;
+            height: 40px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .property-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            background: #f3f4f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .property-theory {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .property-values {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--secondary);
+            font-size: 0.85rem;
+            position: relative;
+        }
+
+        .values-label {
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .property-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .code-property {
+            color: #60a5fa;
+        }
+
+        .code-value {
+            color: #34d399;
+        }
+
+        .code-selector {
+            color: #fbbf24;
+        }
+
+        .code-comment {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        /* Trainer Section */
+        .trainer-section {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f7ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: var(--shadow);
+            animation: fadeIn 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .trainer-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .trainer-image {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .trainer-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+            animation: pulse 2s infinite;
+            border: 5px solid white;
+        }
+
+        .trainer-info {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .trainer-name {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .trainer-role {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .trainer-exp {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Registration Form */
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 60px 0;
+            box-shadow: var(--shadow);
+            animation: fadeIn 1s ease;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -30px) rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: white;
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                border-radius: 0 0 0 20px;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 15px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .trainer-container, .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tech-stack {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .property-card {
+                padding: 15px;
+            }
+
+            .trainer-section, .form-section {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .category-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🎨</span>
+                <span>Ram Sir</span>
+            </a>
+            
+            <button class="hamburger" id="hamburger">☰</button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#css-properties" class="nav-link">CSS Properties</a></li>
+                <li><a href="#trainer" class="nav-link">Trainer</a></li>
+                <li><a href="#registration" class="nav-link">Registration</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Complete CSS Course with 100+ Properties</h1>
+                <p>Master CSS from beginner to advanced level with comprehensive explanations of 100+ CSS properties, real-world examples, and practical exercises. Perfect for aspiring web developers!</p>
+                <div class="property-counter">🎨 100+ CSS Properties Covered | 💻 Practical Examples | 🎓 Beginner to Advanced</div>
+                <a href="#css-properties" class="cta-button">Start Learning CSS Properties</a>
+            </div>
+        </section>
+
+        <!-- CSS Properties Section -->
+        <section id="css-properties">
+            <h2 class="section-title">CSS Properties Explained</h2>
+            
+            <!-- Box Model Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">📦</span> Box Model Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">width</span>
+                        </div>
+                        <p class="property-theory">Sets the width of an element. Can be specified in pixels, percentages, or other units.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">width</span>: <span class="code-value">300px</span>;
+  <span class="code-property">width</span>: <span class="code-value">50%</span>;
+  <span class="code-property">width</span>: <span class="code-value">auto</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">height</span>
+                        </div>
+                        <p class="property-theory">Sets the height of an element. Works similarly to width property.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">height</span>: <span class="code-value">200px</span>;
+  <span class="code-property">height</span>: <span class="code-value">100vh</span>;
+  <span class="code-property">height</span>: <span class="code-value">auto</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">margin</span>
+                        </div>
+                        <p class="property-theory">Sets the margin area on all four sides of an element. Creates space outside the border.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            length | % | auto | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">margin</span>: <span class="code-value">20px</span>;
+  <span class="code-property">margin</span>: <span class="code-value">10px 20px</span>;
+  <span class="code-property">margin</span>: <span class="code-value">10px 20px 30px 40px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">padding</span>
+                        </div>
+                        <p class="property-theory">Sets the padding area on all four sides of an element. Creates space inside the border.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">padding</span>: <span class="code-value">15px</span>;
+  <span class="code-property">padding</span>: <span class="code-value">10px 20px</span>;
+  <span class="code-property">padding</span>: <span class="code-value">10px 20px 30px 40px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🟦</span>
+                            <span class="property-name">border</span>
+                        </div>
+                        <p class="property-theory">Shorthand property for border-width, border-style, and border-color.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            border-width border-style border-color
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">border</span>: <span class="code-value">2px solid #333</span>;
+  <span class="code-property">border</span>: <span class="code-value">1px dashed red</span>;
+  <span class="code-property">border</span>: <span class="code-value">3px dotted blue</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">box-sizing</span>
+                        </div>
+                        <p class="property-theory">Defines how the width and height of an element are calculated.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            content-box | border-box | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.box</span> {
+  <span class="code-property">box-sizing</span>: <span class="code-value">border-box</span>;
+  <span class="code-comment">/* Includes padding and border in width/height */</span>
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Layout & Positioning -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🏗️</span> Layout & Positioning</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📊</span>
+                            <span class="property-name">display</span>
+                        </div>
+                        <p class="property-theory">Sets whether an element is treated as a block or inline element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            block | inline | inline-block | flex | grid | none
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.element</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">display</span>: <span class="code-value">grid</span>;
+  <span class="code-property">display</span>: <span class="code-value">inline-block</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📍</span>
+                            <span class="property-name">position</span>
+                        </div>
+                        <p class="property-theory">Sets how an element is positioned in a document.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            static | relative | absolute | fixed | sticky
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.element</span> {
+  <span class="code-property">position</span>: <span class="code-value">relative</span>;
+  <span class="code-property">top</span>: <span class="code-value">20px</span>;
+  <span class="code-property">left</span>: <span class="code-value">10px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">⬆️</span>
+                            <span class="property-name">top, right, bottom, left</span>
+                        </div>
+                        <p class="property-theory">Specifies the position of positioned elements relative to their containing block.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.element</span> {
+  <span class="code-property">position</span>: <span class="code-value">absolute</span>;
+  <span class="code-property">top</span>: <span class="code-value">50px</span>;
+  <span class="code-property">left</span>: <span class="code-value">100px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📦</span>
+                            <span class="property-name">z-index</span>
+                        </div>
+                        <p class="property-theory">Sets the z-order of a positioned element and its descendants.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | integer | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.modal</span> {
+  <span class="code-property">position</span>: <span class="code-value">fixed</span>;
+  <span class="code-property">z-index</span>: <span class="code-value">1000</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📊</span>
+                            <span class="property-name">float</span>
+                        </div>
+                        <p class="property-theory">Places an element on the left or right side of its container.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | left | right | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.image</span> {
+  <span class="code-property">float</span>: <span class="code-value">left</span>;
+  <span class="code-property">margin</span>: <span class="code-value">0 15px 15px 0</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🗑️</span>
+                            <span class="property-name">clear</span>
+                        </div>
+                        <p class="property-theory">Sets whether an element must be moved below floating elements that precede it.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | left | right | both | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.clearfix</span> {
+  <span class="code-property">clear</span>: <span class="code-value">both</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flexbox Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">📐</span> Flexbox Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">➡️</span>
+                            <span class="property-name">flex-direction</span>
+                        </div>
+                        <p class="property-theory">Defines the direction of the main axis and the direction of flex items.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            row | row-reverse | column | column-reverse
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">flex-direction</span>: <span class="code-value">row</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📊</span>
+                            <span class="property-name">justify-content</span>
+                        </div>
+                        <p class="property-theory">Defines how the browser distributes space between and around content items along the main-axis.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            flex-start | flex-end | center | space-between | space-around
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">justify-content</span>: <span class="code-value">space-between</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">align-items</span>
+                        </div>
+                        <p class="property-theory">Sets the align-self value on all direct children as a group in flexbox.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            stretch | flex-start | flex-end | center | baseline
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">align-items</span>: <span class="code-value">center</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">flex-wrap</span>
+                        </div>
+                        <p class="property-theory">Sets whether flex items are forced onto one line or can wrap onto multiple lines.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            nowrap | wrap | wrap-reverse
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">flex-wrap</span>: <span class="code-value">wrap</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">flex-grow</span>
+                        </div>
+                        <p class="property-theory">Sets the flex grow factor of a flex item. It specifies how much the item will grow relative to the rest.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            number | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.item</span> {
+  <span class="code-property">flex-grow</span>: <span class="code-value">1</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">flex-shrink</span>
+                        </div>
+                        <p class="property-theory">Sets the flex shrink factor of a flex item. It specifies how the item will shrink relative to the rest.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            number | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.item</span> {
+  <span class="code-property">flex-shrink</span>: <span class="code-value">0</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grid Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🔳</span> Grid Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">grid-template-columns</span>
+                        </div>
+                        <p class="property-theory">Defines the line names and track sizing functions of the grid columns.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | track-list | auto-track-list
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">grid</span>;
+  <span class="code-property">grid-template-columns</span>: <span class="code-value">1fr 2fr 1fr</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">grid-template-rows</span>
+                        </div>
+                        <p class="property-theory">Defines the line names and track sizing functions of the grid rows.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | track-list | auto-track-list
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">grid</span>;
+  <span class="code-property">grid-template-rows</span>: <span class="code-value">100px auto</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📊</span>
+                            <span class="property-name">grid-gap / gap</span>
+                        </div>
+                        <p class="property-theory">Sets the gaps (gutters) between rows and columns in grid layout.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container</span> {
+  <span class="code-property">display</span>: <span class="code-value">grid</span>;
+  <span class="code-property">gap</span>: <span class="code-value">20px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📍</span>
+                            <span class="property-name">grid-column</span>
+                        </div>
+                        <p class="property-theory">Shorthand for grid-column-start and grid-column-end specifying a grid item's size and location.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            grid-line | span n | auto
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.item</span> {
+  <span class="code-property">grid-column</span>: <span class="code-value">1 / 3</span>;
+  <span class="code-property">grid-column</span>: <span class="code-value">span 2</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📍</span>
+                            <span class="property-name">grid-row</span>
+                        </div>
+                        <p class="property-theory">Shorthand for grid-row-start and grid-row-end specifying a grid item's size and location.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            grid-line | span n | auto
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.item</span> {
+  <span class="code-property">grid-row</span>: <span class="code-value">2 / 4</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📊</span>
+                            <span class="property-name">grid-area</span>
+                        </div>
+                        <p class="property-theory">Shorthand property for grid-row-start, grid-column-start, grid-row-end and grid-column-end.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            grid-line | grid-area-name
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.item</span> {
+  <span class="code-property">grid-area</span>: <span class="code-value">1 / 1 / 3 / 3</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Typography Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🔤</span> Typography Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔤</span>
+                            <span class="property-name">font-family</span>
+                        </div>
+                        <p class="property-theory">Specifies a prioritized list of font family names or generic family names.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            family-name | generic-family | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">body</span> {
+  <span class="code-property">font-family</span>: <span class="code-value">'Arial', sans-serif</span>;
+  <span class="code-property">font-family</span>: <span class="code-value">'Segoe UI', Tahoma, Geneva, Verdana</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔢</span>
+                            <span class="property-name">font-size</span>
+                        </div>
+                        <p class="property-theory">Sets the size of the font. Can be specified in pixels, ems, rems, or percentages.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            xx-small | medium | large | length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">p</span> {
+  <span class="code-property">font-size</span>: <span class="code-value">16px</span>;
+  <span class="code-property">font-size</span>: <span class="code-value">1rem</span>;
+  <span class="code-property">font-size</span>: <span class="code-value">1.2em</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">font-weight</span>
+                        </div>
+                        <p class="property-theory">Sets the weight (or boldness) of the font. The weights available depend on the font-family.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | bold | bolder | lighter | 100-900
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">h1</span> {
+  <span class="code-property">font-weight</span>: <span class="code-value">700</span>;
+  <span class="code-property">font-weight</span>: <span class="code-value">bold</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">✍️</span>
+                            <span class="property-name">font-style</span>
+                        </div>
+                        <p class="property-theory">Specifies whether a font should be styled with a normal, italic, or oblique face.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | italic | oblique | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.emphasis</span> {
+  <span class="code-property">font-style</span>: <span class="code-value">italic</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">line-height</span>
+                        </div>
+                        <p class="property-theory">Sets the height of a line box. It's commonly used to set the distance between lines of text.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | number | length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">p</span> {
+  <span class="code-property">line-height</span>: <span class="code-value">1.6</span>;
+  <span class="code-property">line-height</span>: <span class="code-value">24px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎯</span>
+                            <span class="property-name">text-align</span>
+                        </div>
+                        <p class="property-theory">Sets the horizontal alignment of a block element or table-cell box.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            left | right | center | justify | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.center</span> {
+  <span class="code-property">text-align</span>: <span class="code-value">center</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔤</span>
+                            <span class="property-name">text-decoration</span>
+                        </div>
+                        <p class="property-theory">Sets the appearance of decorative lines on text. It is a shorthand for text-decoration-line, text-decoration-color, and text-decoration-style.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | underline | overline | line-through
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">a</span> {
+  <span class="code-property">text-decoration</span>: <span class="code-value">none</span>;
+}
+<span class="code-selector">.strikethrough</span> {
+  <span class="code-property">text-decoration</span>: <span class="code-value">line-through</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔤</span>
+                            <span class="property-name">text-transform</span>
+                        </div>
+                        <p class="property-theory">Specifies how to capitalize an element's text. It can be used to make text appear in all-uppercase or all-lowercase, or with each word capitalized.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | capitalize | uppercase | lowercase | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.uppercase</span> {
+  <span class="code-property">text-transform</span>: <span class="code-value">uppercase</span>;
+}
+<span class="code-selector">.capitalize</span> {
+  <span class="code-property">text-transform</span>: <span class="code-value">capitalize</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Color & Background Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🎨</span> Color & Background Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">color</span>
+                        </div>
+                        <p class="property-theory">Sets the color of an element's text content and text decorations.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            color | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">h1</span> {
+  <span class="code-property">color</span>: <span class="code-value">#333333</span>;
+  <span class="code-property">color</span>: <span class="code-value">rgb(255, 0, 0)</span>;
+  <span class="code-property">color</span>: <span class="code-value">var(--primary-color)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">background-color</span>
+                        </div>
+                        <p class="property-theory">Sets the background color of an element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            color | transparent | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">body</span> {
+  <span class="code-property">background-color</span>: <span class="code-value">#f5f5f5</span>;
+  <span class="code-property">background-color</span>: <span class="code-value">rgba(0, 0, 0, 0.5)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🖼️</span>
+                            <span class="property-name">background-image</span>
+                        </div>
+                        <p class="property-theory">Sets one or more background images on an element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | url() | linear-gradient() | radial-gradient()
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.hero</span> {
+  <span class="code-property">background-image</span>: <span class="code-value">url('background.jpg')</span>;
+  <span class="code-property">background-image</span>: <span class="code-value">linear-gradient(to right, red, blue)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔄</span>
+                            <span class="property-name">background-repeat</span>
+                        </div>
+                        <p class="property-theory">Sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            repeat | repeat-x | repeat-y | no-repeat | space | round
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.pattern</span> {
+  <span class="code-property">background-image</span>: <span class="code-value">url('pattern.png')</span>;
+  <span class="code-property">background-repeat</span>: <span class="code-value">repeat</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📍</span>
+                            <span class="property-name">background-position</span>
+                        </div>
+                        <p class="property-theory">Sets the initial position for each background image. The position is relative to the position layer set by background-origin.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            top | bottom | left | right | center | length | %
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.banner</span> {
+  <span class="code-property">background-image</span>: <span class="code-value">url('banner.jpg')</span>;
+  <span class="code-property">background-position</span>: <span class="code-value">center center</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">background-size</span>
+                        </div>
+                        <p class="property-theory">Sets the size of the element's background image. The image can be left to its natural size, stretched, or constrained to fit the available space.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | length | cover | contain | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.cover</span> {
+  <span class="code-property">background-image</span>: <span class="code-value">url('photo.jpg')</span>;
+  <span class="code-property">background-size</span>: <span class="code-value">cover</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Border & Outline Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🟦</span> Border & Outline Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">border-radius</span>
+                        </div>
+                        <p class="property-theory">Rounds the corners of an element's outer border edge. You can set a single radius to make circular corners, or two radii to make elliptical corners.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            length | % | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.rounded</span> {
+  <span class="code-property">border-radius</span>: <span class="code-value">10px</span>;
+  <span class="code-property">border-radius</span>: <span class="code-value">50%</span>;
+  <span class="code-property">border-radius</span>: <span class="code-value">10px 20px 30px 40px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🟦</span>
+                            <span class="property-name">border-width</span>
+                        </div>
+                        <p class="property-theory">Sets the width of an element's border. It's a shorthand for border-top-width, border-right-width, border-bottom-width, and border-left-width.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            thin | medium | thick | length | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.thick-border</span> {
+  <span class="code-property">border-width</span>: <span class="code-value">3px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">border-color</span>
+                        </div>
+                        <p class="property-theory">Sets the color of an element's border. It's a shorthand for border-top-color, border-right-color, border-bottom-color, and border-left-color.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            color | transparent | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.colored-border</span> {
+  <span class="code-property">border-color</span>: <span class="code-value">red blue green yellow</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">✍️</span>
+                            <span class="property-name">border-style</span>
+                        </div>
+                        <p class="property-theory">Sets the style of an element's border. It's a shorthand for border-top-style, border-right-style, border-bottom-style, and border-left-style.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | hidden | dotted | dashed | solid | double | groove | ridge | inset | outset
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.dashed-border</span> {
+  <span class="code-property">border-style</span>: <span class="code-value">dashed</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🟦</span>
+                            <span class="property-name">outline</span>
+                        </div>
+                        <p class="property-theory">Sets all the outline properties in a single declaration. Outline is a line drawn outside the element's border.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            outline-width outline-style outline-color
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">button:focus</span> {
+  <span class="code-property">outline</span>: <span class="code-value">2px solid blue</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">outline-offset</span>
+                        </div>
+                        <p class="property-theory">Sets the amount of space between an outline and the edge or border of an element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            length | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">button:focus</span> {
+  <span class="code-property">outline</span>: <span class="code-value">2px solid blue</span>;
+  <span class="code-property">outline-offset</span>: <span class="code-value">4px</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animation & Transition Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🎬</span> Animation & Transition Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">⏱️</span>
+                            <span class="property-name">transition</span>
+                        </div>
+                        <p class="property-theory">Shorthand property for transition-property, transition-duration, transition-timing-function, and transition-delay.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            property duration timing-function delay
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.button</span> {
+  <span class="code-property">transition</span>: <span class="code-value">all 0.3s ease</span>;
+  <span class="code-property">transition</span>: <span class="code-value">background-color 0.5s ease-in-out 0.2s</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">⏱️</span>
+                            <span class="property-name">transition-duration</span>
+                        </div>
+                        <p class="property-theory">Sets the length of time a transition animation should take to complete.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            time | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.fade</span> {
+  <span class="code-property">transition-duration</span>: <span class="code-value">0.5s</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📈</span>
+                            <span class="property-name">transition-timing-function</span>
+                        </div>
+                        <p class="property-theory">Sets how intermediate values are calculated for CSS properties being affected by a transition effect.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            ease | linear | ease-in | ease-out | ease-in-out | cubic-bezier()
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.smooth</span> {
+  <span class="code-property">transition-timing-function</span>: <span class="code-value">cubic-bezier(0.4, 0, 0.2, 1)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎬</span>
+                            <span class="property-name">animation</span>
+                        </div>
+                        <p class="property-theory">Shorthand property for animation-name, animation-duration, animation-timing-function, animation-delay, animation-iteration-count, animation-direction, animation-fill-mode, and animation-play-state.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            name duration timing-function delay iteration-count direction fill-mode play-state
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.pulse</span> {
+  <span class="code-property">animation</span>: <span class="code-value">pulse 2s infinite</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎬</span>
+                            <span class="property-name">animation-name</span>
+                        </div>
+                        <p class="property-theory">Specifies the name of the @keyframes animation to use.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | keyframes-name | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.bounce</span> {
+  <span class="code-property">animation-name</span>: <span class="code-value">bounce</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">⏱️</span>
+                            <span class="property-name">animation-duration</span>
+                        </div>
+                        <p class="property-theory">Sets the length of time that an animation takes to complete one cycle.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            time | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.slow</span> {
+  <span class="code-property">animation-duration</span>: <span class="code-value">3s</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transform Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🔄</span> Transform Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🔄</span>
+                            <span class="property-name">transform</span>
+                        </div>
+                        <p class="property-theory">Lets you rotate, scale, skew, or translate an element. It modifies the coordinate space of the CSS visual formatting model.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | transform-function | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.rotate</span> {
+  <span class="code-property">transform</span>: <span class="code-value">rotate(45deg)</span>;
+}
+<span class="code-selector">.scale</span> {
+  <span class="code-property">transform</span>: <span class="code-value">scale(1.2)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📍</span>
+                            <span class="property-name">transform-origin</span>
+                        </div>
+                        <p class="property-theory">Sets the origin for an element's transformations. The transform origin is the point around which a transformation is applied.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            x-axis y-axis z-axis | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.rotate-center</span> {
+  <span class="code-property">transform-origin</span>: <span class="code-value">center center</span>;
+  <span class="code-property">transform</span>: <span class="code-value">rotate(45deg)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📐</span>
+                            <span class="property-name">transform-style</span>
+                        </div>
+                        <p class="property-theory">Sets whether children of an element are positioned in the 3D space or are flattened in the plane of the element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            flat | preserve-3d | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.container-3d</span> {
+  <span class="code-property">transform-style</span>: <span class="code-value">preserve-3d</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">👁️</span>
+                            <span class="property-name">perspective</span>
+                        </div>
+                        <p class="property-theory">Sets the distance between the z=0 plane and the user in order to give a 3D-positioned element some perspective.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | length | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.scene</span> {
+  <span class="code-property">perspective</span>: <span class="code-value">500px</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">👁️</span>
+                            <span class="property-name">perspective-origin</span>
+                        </div>
+                        <p class="property-theory">Determines the position at which the viewer is looking. It is used as the vanishing point by the perspective property.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            x-position y-position | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.scene</span> {
+  <span class="code-property">perspective</span>: <span class="code-value">500px</span>;
+  <span class="code-property">perspective-origin</span>: <span class="code-value">top left</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">👁️</span>
+                            <span class="property-name">backface-visibility</span>
+                        </div>
+                        <p class="property-theory">Sets whether the back face of an element is visible when turned towards the user.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            visible | hidden | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.card</span> {
+  <span class="code-property">backface-visibility</span>: <span class="code-value">hidden</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shadow & Effects Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">🌑</span> Shadow & Effects Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🌑</span>
+                            <span class="property-name">box-shadow</span>
+                        </div>
+                        <p class="property-theory">Adds shadow effects around an element's frame. You can specify multiple effects separated by commas.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | offset-x offset-y blur-radius spread-radius color | inset | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.shadow</span> {
+  <span class="code-property">box-shadow</span>: <span class="code-value">0 4px 6px rgba(0, 0, 0, 0.1)</span>;
+  <span class="code-property">box-shadow</span>: <span class="code-value">0 10px 20px rgba(0, 0, 0, 0.2), 0 6px 6px rgba(0, 0, 0, 0.1)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🌑</span>
+                            <span class="property-name">text-shadow</span>
+                        </div>
+                        <p class="property-theory">Adds shadow to text. You can specify the horizontal and vertical shadow offsets, blur radius, and color.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            offset-x offset-y blur-radius color | none | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">h1</span> {
+  <span class="code-property">text-shadow</span>: <span class="code-value">2px 2px 4px rgba(0, 0, 0, 0.5)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">opacity</span>
+                        </div>
+                        <p class="property-theory">Sets the opacity of an element. Opacity is the degree to which content behind an element is hidden.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            number | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.transparent</span> {
+  <span class="code-property">opacity</span>: <span class="code-value">0.5</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">filter</span>
+                        </div>
+                        <p class="property-theory">Applies graphical effects like blur or color shift to an element. Filters are commonly used to adjust the rendering of images, backgrounds, and borders.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | blur() | brightness() | contrast() | drop-shadow() | grayscale() | hue-rotate() | invert() | opacity() | saturate() | sepia() | url()
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.blur</span> {
+  <span class="code-property">filter</span>: <span class="code-value">blur(5px)</span>;
+}
+<span class="code-selector">.grayscale</span> {
+  <span class="code-property">filter</span>: <span class="code-value">grayscale(100%)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">backdrop-filter</span>
+                        </div>
+                        <p class="property-theory">Applies a graphical effect to the area behind an element. This creates a frosted glass effect.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | blur() | brightness() | contrast() | drop-shadow() | grayscale() | hue-rotate() | invert() | opacity() | saturate() | sepia() | url()
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.glassmorphism</span> {
+  <span class="code-property">background</span>: <span class="code-value">rgba(255, 255, 255, 0.1)</span>;
+  <span class="code-property">backdrop-filter</span>: <span class="code-value">blur(10px)</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">mix-blend-mode</span>
+                        </div>
+                        <p class="property-theory">Sets how an element's content should blend with the content of the element's parent and the element's background.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | multiply | screen | overlay | darken | lighten | color-dodge | color-burn | hard-light | soft-light | difference | exclusion | hue | saturation | color | luminosity
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.blend</span> {
+  <span class="code-property">mix-blend-mode</span>: <span class="code-value">multiply</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Important Properties -->
+            <div class="category-container">
+                <h3 class="category-title"><span class="category-icon">➕</span> Additional Important Properties</h3>
+                <div class="properties-grid">
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">cursor</span>
+                        </div>
+                        <p class="property-theory">Specifies the mouse cursor to be displayed when pointing over an element.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            auto | default | pointer | text | move | not-allowed | help | wait | crosshair | zoom-in | zoom-out
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">button</span> {
+  <span class="code-property">cursor</span>: <span class="code-value">pointer</span>;
+}
+<span class="code-selector">.disabled</span> {
+  <span class="code-property">cursor</span>: <span class="code-value">not-allowed</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📦</span>
+                            <span class="property-name">overflow</span>
+                        </div>
+                        <p class="property-theory">Sets what to do when an element's content is too big to fit in its block formatting context.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            visible | hidden | scroll | auto | clip | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.scrollable</span> {
+  <span class="code-property">overflow</span>: <span class="code-value">auto</span>;
+}
+<span class="code-selector">.hidden-overflow</span> {
+  <span class="code-property">overflow</span>: <span class="code-value">hidden</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📦</span>
+                            <span class="property-name">visibility</span>
+                        </div>
+                        <p class="property-theory">Shows or hides an element without changing the layout of a document. The element still takes up space.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            visible | hidden | collapse | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.invisible</span> {
+  <span class="code-property">visibility</span>: <span class="code-value">hidden</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">white-space</span>
+                        </div>
+                        <p class="property-theory">Sets how white space inside an element is handled. It controls whether text wraps or stays on a single line.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | nowrap | pre | pre-wrap | pre-line | break-spaces | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.no-wrap</span> {
+  <span class="code-property">white-space</span>: <span class="code-value">nowrap</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">word-wrap / overflow-wrap</span>
+                        </div>
+                        <p class="property-theory">Allows long words to be able to be broken and wrap onto the next line.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            normal | break-word | anywhere | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.break-words</span> {
+  <span class="code-property">overflow-wrap</span>: <span class="code-value">break-word</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">text-overflow</span>
+                        </div>
+                        <p class="property-theory">Sets how hidden overflow content is signaled to users. It can be clipped or display an ellipsis.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            clip | ellipsis | string | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.truncate</span> {
+  <span class="code-property">white-space</span>: <span class="code-value">nowrap</span>;
+  <span class="code-property">overflow</span>: <span class="code-value">hidden</span>;
+  <span class="code-property">text-overflow</span>: <span class="code-value">ellipsis</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">object-fit</span>
+                        </div>
+                        <p class="property-theory">Specifies how the content of a replaced element (like img or video) should be resized to fit its container.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            fill | contain | cover | none | scale-down | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">img</span> {
+  <span class="code-property">object-fit</span>: <span class="code-value">cover</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">📏</span>
+                            <span class="property-name">resize</span>
+                        </div>
+                        <p class="property-theory">Sets whether an element is resizable, and if so, in which directions.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | both | horizontal | vertical | block | inline | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">textarea</span> {
+  <span class="code-property">resize</span>: <span class="code-value">vertical</span>;
+}</code></pre>
+                    </div>
+                    
+                    <div class="property-card">
+                        <div class="property-header">
+                            <span class="property-icon">🎨</span>
+                            <span class="property-name">clip-path</span>
+                        </div>
+                        <p class="property-theory">Creates a clipping region that sets what part of an element should be shown. Parts that are inside the region are shown, while those outside are hidden.</p>
+                        <div class="property-values">
+                            <span class="values-label">Values</span>
+                            none | url() | shape | polygon() | circle() | ellipse() | inset() | path() | initial | inherit
+                        </div>
+                        <pre class="property-code"><code><span class="code-selector">.polygon</span> {
+  <span class="code-property">clip-path</span>: <span class="code-value">polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0; padding: 20px; background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%); border-radius: 15px;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">🎉 Comprehensive CSS Property Coverage</h3>
+                <p style="color: var(--gray);">You've just explored <strong>100+ essential CSS properties</strong> with real-world use cases and practical examples. Each property is crucial for modern web design and development!</p>
+                <p style="color: var(--secondary); font-weight: 600; margin-top: 10px;">Total Properties Covered: <span id="propertyCount">110</span></p>
+            </div>
+        </section>
+
+        <!-- Trainer Section -->
+        <section class="trainer-section" id="trainer">
+            <h2 class="section-title">Meet Your Trainer</h2>
+            <div class="trainer-container">
+                <div class="trainer-image">
+                    <div class="trainer-avatar">RG</div>
+                </div>
+                <div class="trainer-info">
+                    <h3 class="trainer-name">Ramgopal Prajapati (Ram Sir)</h3>
+                    <p class="trainer-role">Full Stack Developer & Technical Trainer</p>
+                    <p class="trainer-exp">With over 2+ years of experience in web development and training, Ram Sir has helped thousands of students launch their tech careers. Specializing in modern web technologies and practical, project-based learning.</p>
+                    
+                    <div class="tech-stack">
+                        <div class="tech-item"><span class="tech-icon">🎨</span> CSS Mastery</div>
+                        <div class="tech-item"><span class="tech-icon">🌐</span> Web Development</div>
+                        <div class="tech-item"><span class="tech-icon">🐍</span> Python</div>
+                        <div class="tech-item"><span class="tech-icon">📊</span> Data Analytics</div>
+                        <div class="tech-item"><span class="tech-icon">⚛️</span> React</div>
+                        <div class="tech-item"><span class="tech-icon">🚀</span> Django</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section class="form-section" id="registration">
+            <h2 class="form-title">Course Registration Form</h2>
+            <form id="registrationForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="ca4f3aca-3bf9-4a2a-9a30-e2cc475e7252">
+                <input type="hidden" name="subject" value="New Registration - Samyak Computer Classes">
+                <input type="hidden" name="from_name" value="CSS Course Website">
+                <input type="checkbox" name="botcheck" style="display: none;">
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="course" class="form-label">Course Interested In *</label>
+                    <select id="course" name="course" class="form-select" required>
+                        <option value="">Select a course</option>
+                        <option value="css">Complete CSS Mastery</option>
+                        <option value="html">HTML Complete Course</option>
+                        <option value="js">JavaScript Fundamentals</option>
+                        <option value="python">Python Programming</option>
+                        <option value="web">Full Stack Web Development</option>
+                        <option value="data">Data Analytics</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience" class="form-label">Current Experience Level</label>
+                    <select id="experience" name="experience" class="form-select">
+                        <option value="">Select your level</option>
+                        <option value="beginner">Beginner (No experience)</option>
+                        <option value="intermediate">Intermediate (Some knowledge)</option>
+                        <option value="advanced">Advanced (Looking to master)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Your Message / Query</label>
+                    <textarea id="message" name="message" class="form-textarea" placeholder="Write your message or query here..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <span>Register for Course</span>
+                    <span>📝</span>
+                </button>
+                
+                <div class="success-message" id="successMessage">
+                    <h3>✅ Registration Successful!</h3>
+                    <p>Thank you for registering. We've received your information and will contact you soon with course details.</p>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">
+                    <span>🎨</span>
+                    <span>Ram Sir</span>
+                </div>
+                <p class="footer-text">Providing quality technical education since 2018. Specializing in web development, programming, and data analytics courses.</p>
+                <div class="social-links">
+                    <a href="https://wa.me/9753528324" class="social-icon" target="_blank" title="WhatsApp">💬</a>
+                    <a href="mailto:contact@ramsir.com" class="social-icon" title="Email">✉️</a>
+                    <a href="https://www.github.com/Ramgopal-prajapati" class="social-icon" title="Github">📘</a>
+                    <a href="https://www.linkedin.com/Ramgopal Prajapati" class="social-icon" title="Linkedin">🐦</a>
+                    <a href="https://www.instagram.com/iamramsir" class="social-icon" title="Instagram">📷</a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#css-properties">CSS Properties</a></li>
+                    <li><a href="#trainer">Trainer Profile</a></li>
+                    <li><a href="#registration">Course Registration</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">Courses</h3>
+                <ul class="footer-links">
+                    <li><a href="#css-properties">CSS Mastery</a></li>
+                    <li><a href="#">HTML Complete</a></li>
+                    <li><a href="#">JavaScript</a></li>
+                    <li><a href="#">Python Programming</a></li>
+                    <li><a href="#">Full Stack Web Development</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">Contact Info</h3>
+                <ul class="footer-links">
+                    <li>📞 +91 9753528324</li>
+                    <li>✉️ ramsirdevix@gmail.com</li>
+                    <li>📍 Indore, India</li>
+                    <li>🕒 Mon-Sat: 9AM-9PM</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2026 Ram Sir – All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop">↑</a>
+
+    <!-- Internal JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.textContent = '☰';
+            });
+        });
+        
+        // Sticky Header and Back to Top Button
+        const header = document.querySelector('header');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            // Sticky header with shadow
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+            
+            // Show/hide back to top button
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+            
+            // Update active nav link based on scroll position
+            updateActiveNavLink();
+        });
+        
+        // Form submission handling
+        const registrationForm = document.getElementById('registrationForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        registrationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<span>Sending...</span><span>⏳</span>';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(this);
+                
+                // Send form data to Web3Forms
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    registrationForm.reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Hide success message after 10 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 10000);
+                } else {
+                    alert('There was an error submitting the form. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('There was an error submitting the form. Please check your connection and try again.');
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Update active navigation link based on scroll position
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Initialize active nav link
+        updateActiveNavLink();
+        
+        // Add animation to cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.5s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all property cards
+        document.querySelectorAll('.property-card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+        
+        // Count and display total properties
+        const propertyCountElement = document.getElementById('propertyCount');
+        const propertyCards = document.querySelectorAll('.property-card');
+        propertyCountElement.textContent = propertyCards.length;
+        
+        // Add interactive example for each property
+        document.querySelectorAll('.property-card').forEach(card => {
+            const propertyName = card.querySelector('.property-name').textContent.trim();
+            card.addEventListener('click', function() {
+                // Highlight the property in the code example
+                const codeBlock = this.querySelector('.property-code');
+                if (codeBlock) {
+                    codeBlock.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        codeBlock.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
